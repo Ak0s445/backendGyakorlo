@@ -1,0 +1,90 @@
+Forrás: Szit.hu
+Összegzés : 
+Osztályneve.java - konstruktor és getter-setter
+Storage.java - Fájlkezelés
+*input.java - ha a felhasználótól kell bekérni adatot, nem mindig szükséges
+Solution.java - megoldások, logika.
+Main.java - solutionból hivások
+Solution osztály task függvényeinek hívása, main.javaban. Solution.task01() ->letsiztult
+
+Ha a feladat kér : 
+Fájlbeolvasást, osztályt (amiben meg kell valósitani) - itt a getter-setter
+és a konstruktor.
+
+Ilyenkor először mindig létrehozzuk a fájljainkat ->
+Storage.java   - ebben csinálom általában mindig a fájlbeolvasást
+
+Osztályneve.java   - ebben történik a konstruktor, 
+getter és setterek beállitása (ctrl + .)
++ ha kér a feladat egyéb dolgot, total price számítás vagy egyéb logika akkor az
+is jöhet ide. 
+
+Konstruktor - ezzel hozzuk létre és töltjük fel 1 lépésben az objektumot
+
+
+@Override  -al 
+public String toString () {
+	return
+}
+Ezzel szebbé teszem a kivitelt, hogy ne egy okádék módon jelenjen már meg a konzolon.
+
+Storage.java : fájlbeolvasáshoz
+mindig: public static readContent
+try catch szerkezet
+FileNotFoundException, és e.getmessage
+
+
+aztán public static List<neve> tryReadContent(){}
+throws FileNotFoundException
+listába rakjuk ha kéri : List<neve> valamiList = new ArrayList<> 
+
+ide a beolvasás, File file = new File("fájlneve")
+try(Scanner sc = new Scanner(file, "UTF-8")) {
+            sc.nextLine(); 
+            while(sc.hasNext()) {
+
+át konvertálás és felszámozás: 
+ Rent rent = new Rent();
+                rent.setUid(Integer.parseInt(lineArray[0]));  
+                rent.setChefid(Integer.parseInt(lineArray[1]));
+                rent.setStartdate(LocalDate.parse(lineArray[2]));
+                rent.setEnddate(LocalDate.parse(lineArray[3]));
+                rent.setDaily_rate(Integer.parseInt(lineArray[4]));
+                rent.setName(lineArray[5]);
+                rent.setCuisine(lineArray[6]);
+                rent.calcAndSetTotalPrice();
+                rentList.add(rent);
+
+Input.java  - ezzel mindig bekérhetünk adatokat a felhasználótól, és tudunk
+rá hivatkozni más fájlokban : 
+
+  public static String input(String msg) {
+        try(Scanner sc = new Scanner(System.in)) {
+            System.out.print(msg);
+            return sc.nextLine();
+        }
+    }
+
+
+Solution.java : solutionok, logikai rész iródik bele
+ott formázod meg a kiiratást, a logikát,  a main javaban pedig csak meghívod. Solution.task01() 
+
+
+Ha adatbázisból kell beolvasni, akkor : pom.xml be kell illeszteni egy dependency-t
+amit a central.sonatype.org on érsz el, sonatype ra felmész, és akkor ott beirod mariadb jdbc
+
+mariadb-java-client
+
+ezt választod
+<dependency>
+    <groupId>org.mariadb.jdbc</groupId>
+    <artifactId>mariadb-java-client</artifactId>
+    <version>3.5.6</version>
+</dependency>
+
+ha sqlite al, akkor : 
+ private void tryConnect() throws SQLException{
+String url = "jdbc:sqlite:database.sqlite"; //ez lesz a kapcsolat string
+        //a kapcsolódás:
+        Connection conn = DriverManager.getConnection(url); //ezt az osztályt használjuk, a driveren keresztül kapcsolódunk az sql adatbázishoz. Itt van megmondva h töltse be
+        String sql = "create table employees(id integer not null primary key autoincrement,name text)"; //megadjuk az sql utasitast

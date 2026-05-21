@@ -1,0 +1,29 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Carbon\Carbon;
+
+class Berles extends Model
+{
+    protected $table = 'berlesek';
+
+    protected $fillable = [
+        'uid',
+        'painting_id',
+        'start_date',
+        'end_date',
+        'daily_price'
+    ];
+
+    protected $appends = ['total_price'];
+
+    public function getTotalPriceAttribute()
+    {
+        $days = Carbon::parse($this->start_date)
+            ->diffInDays(Carbon::parse($this->end_date));
+
+        return $days * $this->daily_price;
+    }
+}

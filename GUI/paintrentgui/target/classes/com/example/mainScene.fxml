@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.Pane?>
+
+
+<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1">
+   <children>
+      <TableView layoutX="38.0" layoutY="41.0" prefHeight="302.0" prefWidth="427.0">
+        <columns>
+          <TableColumn prefWidth="107.2000732421875" text="Id" />
+          <TableColumn prefWidth="90.39996337890625" text="PaintingId" />
+            <TableColumn prefWidth="72.0" text="Datum" />
+            <TableColumn prefWidth="75.99993896484375" text="Muvelet" />
+            <TableColumn prefWidth="84.0" text="Megjegyzés" />
+        </columns>
+      </TableView>
+   </children>
+</Pane>

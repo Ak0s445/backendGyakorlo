@@ -1,0 +1,46 @@
+Angular
+
+ng new projektnev
+bootstrap (ng add bootstrap) +  style.css : @import:'bootstrap'
+ng g c nev --type component
+ng g s nev --type service
+
+app.html - navbar kialakítás
+
+<nav class = "nav justify-content-center">
+  <a routerLink="home" class="nav-link">Főoldal</a>
+   <a routerLink="work"  class="nav-link">Munka</a>
+    <a routerLink="about"  class="nav-link">Névjegy</a>
+</nav>
+
+home.component: Főoldal
+
+Egyéb component be a logikai rész többi
+
+app.routes.ts - routeok :  path: 'home', component: HomeComponent },
+
+Service létrehozása az url eléréséhez : 
+ng g s shared/neve
+
+a komponensek constructorából injektáljuk be őket -->
+
+(constructor(private nev: nevService) {
+  })
+
+, és az ngOnInit életciklusban hívjuk meg a szükséges metódusokat -->
+ngOnInit() {}
+
+Serviceban: host = és az url
+Ha laraveles backend akkor a localhost:8000/api
+ha firebases akkor annak az url je
+
+
+
+
+
+
+
+
+
+
+

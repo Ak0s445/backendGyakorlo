@@ -1,0 +1,17 @@
+Backend vizsgára : 
+
+composer create-project laravel/laravel nev    - projekt létrehozása
+.env beállítása
+
+php artisan install:api    -ahová a végpontok mennek
+
+Létrehozzuk a migrációt és a modelt egyszerre :
+php artisan make:model Berles -m
+
+a model neve egyes számban kell, a migráció többes számban
+Migrációnál: Schema::create('berles',) fontos hogy egyes számban legyen ez is 
+
+
+Controller - logika, ami majd az apiban hivódik
+
+api.php  - végpontok
